@@ -225,7 +225,7 @@ a.btn{text-decoration:none}
 <script>
 {
 // ---- Settings: put the real links here when they are ready ----
-const LINKS = { webinar: "", videos: "" };
+const LINKS = { webinar: "", videos: "https://www.instagram.com/reel/DhTWy1QovUl/" };
 
 const BOOTHS = [
  { n:1, c:"#e5584f", date:"MON 14 DEC", title:"What is Quality?", hash:"zzz2hb",
@@ -425,7 +425,7 @@ $("#trips").innerHTML = [
   { c:"#0b3c49", tag:"WEBINAR · WED 16 DEC", t:"Quality Assurance webinar", p:"Quality, accreditation, WFME, academic vs institutional accreditation, a note on NAQAAE, a guest speaker and open Q&A. You can ask anonymously.", link:linkOr(LINKS.webinar, "Sign up") },
   { c:"#1f9e8f", tag:"BOOTH 2 · MON 21 DEC", t:"Be the Auditor", p:"Quality detective hunt, photo challenge, then a short mock audit role-play after classes." },
   { c:"#b7791f", tag:"INSTAGRAM · 21 TO 25 DEC", t:"#QualityMatters", p:"One short Reel a day:",
-    list:["21 Dec: What is quality in education?","22 Dec: WFME decoded","23 Dec: NAQAAE, Egypt's accrediting body","24 Dec: Why accreditation matters to you","25 Dec: Your role as a student"], link:linkOr(LINKS.videos, "Follow the series") },
+    list:["21 Dec: What is quality in education?","22 Dec: WFME decoded","23 Dec: NAQAAE, Egypt's accrediting body","24 Dec: Why accreditation matters to you","25 Dec: Your role as a student"], link:linkOr(LINKS.videos, "Watch on Instagram") },
   { c:"#3a9a48", tag:"BOOTH 3 · MON 28 DEC", t:"Green Campus + Quiz Finale", p:"Pledge wall, team quiz, ambassador sign-up, prizes, and the prize draw for complete passports." },
 ].map((x) => `<div class="trip" style="--c:${x.c}"><div class="tag">${x.tag}</div><h3>${x.t}</h3><p>${x.p}</p>
   ${x.list ? `<ol>${x.list.map((l) => `<li>${l}</li>`).join("")}</ol>` : ""}${x.link || ""}</div>`).join("");
