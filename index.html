@@ -50,6 +50,7 @@ button{cursor:pointer}
 .top .bar b{font-family:"DM Serif Display",serif;font-weight:400;font-size:22px}
 .top .bar span{color:var(--gold);font-size:14px;font-weight:600}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
 .tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-weight:600;font-size:14px}
 .tabs button[aria-selected=true]{background:var(--gold);color:var(--cover);border-color:var(--gold)}
 .page{display:none;background:var(--paper);border-radius:6px 14px 14px 6px;padding:22px 18px 26px;margin-top:8px;position:relative;
@@ -219,6 +220,25 @@ button:active:not(:disabled),.btn:active,.reel .links a:active{transform:scale(.
 #count.bump{animation:pop .45s}
 .reel .play{animation:pop 2.4s ease-in-out infinite}
 .top .bar b{cursor:pointer;user-select:none}
+
+/* catch-up booths */
+.cub{border:2px solid var(--c);border-radius:14px;background:#fff;padding:16px;margin-bottom:18px}
+.cub .tag{color:var(--c);font-size:12px;font-weight:700;letter-spacing:.08em}
+.cub h3{font-size:26px;margin:2px 0 8px}
+.cub .got{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.learn{display:grid;gap:8px;margin:8px 0 14px}
+.learn div{background:var(--cream);border-radius:10px;padding:10px 12px;font-size:15px;border-left:4px solid var(--c)}
+.learn b{display:block;font-size:14px;color:var(--c)}
+.cq .row{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:6px}
+.cq .q{font-family:"DM Serif Display",serif;font-size:clamp(20px,5.6vw,25px);line-height:1.2;margin:4px 0 12px}
+.cq .opts{display:grid;gap:8px}
+.cq .opts button{min-height:52px;border-radius:12px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);font-weight:600;font-size:15px;padding:8px 12px;text-align:left}
+.cq .opts button.right{background:#e2f2df;border-color:var(--green);animation:pop .35s}
+.cq .opts button.wrong{background:#fde5e3;border-color:var(--coral);animation:shake .35s}
+.cq .why{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--cream);font-size:14px}
+.cq .big{font-family:"DM Serif Display",serif;font-size:42px;color:var(--c);line-height:1;margin:6px 0}
+.cq .center{text-align:center}
+.cq .btn{margin-top:12px}
 /* celebration */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 .toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-220%);visibility:hidden;z-index:51;background:var(--gold);color:var(--cover);font-weight:700;border-radius:999px;padding:12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100% - 32px);text-align:center}
@@ -285,7 +305,7 @@ button:active:not(:disabled),.btn:active,.reel .links a:active{transform:scale(.
   <article class="page" id="p-visas">
    <span class="pno">PAGE 02</span>
    <h2>Visas</h2>
-   <p class="lead">At each booth, scan the booth's QR code or type the code word it shows.</p>
+   <p class="lead">At each booth, scan the booth's QR code or type the code word it shows. Missed one? Open its tab to catch up and earn the stamp.</p>
    <div class="done" id="done">
     <svg viewBox="0 0 400 400" aria-hidden="true" id="emb2"></svg>
     <h3>Passport complete</h3>
@@ -297,10 +317,24 @@ button:active:not(:disabled),.btn:active,.reel .links a:active{transform:scale(.
    <div class="prize"><b>3 stamps = a ticket to the prize draw</b>Show your complete passport at the Quiz Finale on Monday 28 December.</div>
   </article>
 
-  <article class="page" id="p-green">
+  <article class="page" id="p-b1">
    <span class="pno">PAGE 03</span>
+   <h2>What is Quality?</h2>
+   <p class="lead">Booth 1 · Monday 14 December. Missed it? Learn it in a minute, then get 5 of 6 questions right to earn the Booth 1 stamp.</p>
+   <div id="cubs0"></div>
+  </article>
+
+  <article class="page" id="p-b2">
+   <span class="pno">PAGE 04</span>
+   <h2>Be the Auditor</h2>
+   <p class="lead">Booth 2 · Monday 21 December. Missed it? Learn it in a minute, then get 5 of 6 questions right to earn the Booth 2 stamp.</p>
+   <div id="cubs1"></div>
+  </article>
+
+  <article class="page" id="p-green">
+   <span class="pno">PAGE 05</span>
    <h2>Green Campus</h2>
-   <p class="lead">Booth 3 · Monday 28 December. Play, pledge, then ask anything.</p>
+   <p class="lead">Booth 3 · Monday 28 December. Play the quick-fire round and make your pledge.</p>
    <div class="gtop">
     <h3>Your Booth 3 trip</h3>
     <p>Earn your Booth 3 stamp right here: score 6 or more in the quick-fire round and make your green pledge.</p>
@@ -318,22 +352,27 @@ button:active:not(:disabled),.btn:active,.reel .links a:active{transform:scale(.
    <div class="plg" id="plg"></div>
    <div id="pcard"></div>
 
-   <div class="sec">Ask me anything</div>
-   <p class="small" style="margin:0">The questions students ask most about quality and Green Campus. Tap one to see the answer.</p>
+  </article>
+
+  <article class="page" id="p-ask">
+   <span class="pno">PAGE 06</span>
+   <h2>Ask me anything</h2>
+   <p class="lead">The questions students ask most about quality, accreditation and Green Campus. Tap one to see the answer.</p>
+   <p class="small" id="qacount" style="margin:0;font-weight:600"></p>
    <div class="seg" role="group" aria-label="Answer language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="ar" aria-pressed="false">بالمصري</button></div>
    <div class="chips" id="qachips"></div>
    <div id="qalist"></div>
   </article>
 
   <article class="page" id="p-guide">
-   <span class="pno">PAGE 04</span>
+   <span class="pno">PAGE 07</span>
    <h2>Travel guide</h2>
    <p class="lead">Your stops this month.</p>
    <div id="trips"></div>
   </article>
 
   <article class="page" id="p-words">
-   <span class="pno">PAGE 05</span>
+   <span class="pno">PAGE 08</span>
    <h2>Phrasebook</h2>
    <p class="lead">The words you'll hear at every booth. Tap one to open it.</p>
    <div id="words"></div>
@@ -376,6 +415,41 @@ const QA = [
  {t:"fun",q:"If students never fill out feedback forms, can QA still improve education?",en:"It becomes more difficult! Student participation is essential to identifying problems and making meaningful improvements.",ar:"الموضوع هيبقى أصعب بكتير! لأن من غير مشاركة الطلبة ورأيهم، هيبقى صعب نعرف المشاكل اللي بيواجهوها فعلًا ونشتغل على حلها."},
  {t:"fun",q:"Does Quality Assurance only concern professors and administration?",en:"No! Quality is everyone's responsibility: students, faculty members, administrators, and the institution as a whole.",ar:"لأ، الجودة مسؤولية كل الناس، مش الدكاترة والإدارة بس. حتى إحنا كطلبة لينا دور في تحسين جودة التعليم اللي بنتلقاه."},
  {t:"fun",q:"If the cafeteria has terrible coffee, can we include it in Quality Assurance?",en:"Well, if it affects the student experience, you can certainly provide feedback! But educational quality has its own specific standards.",ar:"بصراحة لو القهوة وحشة للدرجة دي، ممكن نرفع شكوى فعلًا! 😂 بس طبعًا جودة الكافيتيريا حاجة، ومعايير جودة التعليم حاجة تانية."},
+];
+
+// catch-up booths: first option is right, options shuffled on screen
+const CATCH = [
+ { i:0, c:"#e5584f", title:"What is Quality?", date:"BOOTH 1 · MON 14 DEC",
+   learn:[
+    ["Quality in education","How well a college helps its students learn, and how it keeps getting better at it."],
+    ["Quality assurance","The checks a college runs every year: plan, teach, check, improve, and check again. It never stops."],
+    ["Accreditation","An outside review that confirms a college or programme meets agreed standards."],
+    ["WFME and NAQAAE","WFME writes global standards for medical schools and recognises the agencies that accredit them. NAQAAE is Egypt's National Authority for Quality Assurance and Accreditation of Education."],
+    ["Your part","Students give feedback, sit on committees and take part in reviews. Your voice counts as evidence."],
+   ],
+   qs:[
+    { q:"Quality in education means...", o:["How well a college helps students learn, and keeps getting better","How many students pass the final exam","How big and new the campus buildings are"], why:"Quality is about learning, and about improving year after year." },
+    { q:"Quality assurance is...", o:["A cycle that repeats every year: plan, teach, check, improve","One check just before graduation","A single exam the college sits once"], why:"It never stops: plan, teach, check, improve, and check again." },
+    { q:"Accreditation is...", o:["An outside review that confirms agreed standards are met","The college grading itself","A ranking chosen by the students"], why:"The key word is outside: someone independent checks the standards." },
+    { q:"Who accredits each medical school?", o:["National agencies, which WFME recognises","WFME, school by school","The students' union"], why:"WFME sets the standards and recognises the agencies. The agencies do the accrediting." },
+    { q:"Academic accreditation looks at...", o:["One study programme, like medicine","The whole college: leadership, resources, systems","Only the university hospital"], why:"Institutional is the whole college. Academic is one programme." },
+    { q:"What is the students' part in quality?", o:["Giving feedback, sitting on committees and taking part in reviews","Nothing: quality is the professors' job","Only passing their exams"], why:"Quality is everyone's job, and students' feedback is evidence." },
+   ] },
+ { i:1, c:"#1f9e8f", title:"Be the Auditor", date:"BOOTH 2 · MON 21 DEC",
+   learn:[
+    ["What an audit is","A visit where reviewers compare what the documents say with what they see and hear on campus."],
+    ["Papers are only half","The other half is what really happens: teaching, student support and facilities."],
+    ["What a detective checks","Halls: clean, enough seats, can everyone see and hear? Cafes: clean, safe, open when needed? Signs: can a new student find their way? Access: can a wheelchair user get in and around?"],
+    ["After the audit","Name one thing that's good and one thing to improve. Then check, improve, and check again."],
+   ],
+   qs:[
+    { q:"In an audit, reviewers compare the documents with...", o:["What they see and hear on campus","Another college's documents","Last year's exam grades only"], why:"An audit checks the papers against real life on campus." },
+    { q:"Which of these is an observation, not a document?", o:["Counting the seats in a lecture hall","The course specification file","The exam timetable PDF"], why:"Counting seats is something you see for yourself. The other two are papers." },
+    { q:"A new student can't find the anatomy lab because there are no signs. What does an auditor note?", o:["Signage needs improving","Nothing, signs don't matter","Only that the timetable is wrong"], why:"Signs are on the detective checklist: can a new student find their way?" },
+    { q:"A wheelchair user can't reach the second-floor hall. Which area is this?", o:["Accessibility","Cafes","Assessment"], why:"Access means everyone can get in and around." },
+    { q:"The college says a hall seats 200, but auditors count 120 seats. What should happen?", o:["Report the gap and plan an improvement","Ignore it, the documents are enough","Close the college for good"], why:"Find the gap, then improve and check again." },
+    { q:"An audit finds a weak spot. What does the quality cycle say next?", o:["Improve it, then check again","Hide it until the next audit","Wait ten years and see"], why:"Check, improve, check again. That's quality." },
+   ] },
 ];
 // quick-fire: first option is the right one; options are shuffled on screen
 const FIRE = [
@@ -429,7 +503,7 @@ const norm = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
 // ---- saving ----
 const KEY = "quality-passport-v1";
 let canSave = true;
-let st = { name:"", year:"", stamps:[false,false,false], quiz:[], b3seen:[], b3best:null, pledge:[], lang:"en" };
+let st = { name:"", year:"", stamps:[false,false,false], quiz:[], b3seen:[], b3best:null, pledge:[], lang:"en", cu:{} };
 try { const raw = localStorage.getItem(KEY); if (raw) st = Object.assign(st, JSON.parse(raw)); } catch (e) { canSave = false; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { canSave = false; $("#warn").classList.add("on"); } };
 if (!canSave) $("#warn").classList.add("on");
@@ -463,11 +537,11 @@ function stampSVG(b) {
 }
 
 // ---- tabs ----
-const PAGES = [["p-holder","Holder"],["p-visas","Visas"],["p-green","Green Campus"],["p-guide","Guide"],["p-words","Phrasebook"]];
+const PAGES = [["p-holder","Holder"],["p-visas","Visas"],["p-b1","What is Quality?"],["p-b2","Be the Auditor"],["p-green","Green Campus"],["p-ask","Ask me anything"],["p-guide","Guide"],["p-words","Phrasebook"]];
 $("#tabs").innerHTML = PAGES.map(([id, t]) => `<button role="tab" data-p="${id}" aria-selected="false">${t}</button>`).join("");
 function show(id) {
   document.querySelectorAll(".page").forEach((p) => p.classList.toggle("on", p.id === id));
-  document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.p === id));
+  document.querySelectorAll("#tabs button").forEach((b) => { b.setAttribute("aria-selected", b.dataset.p === id); if (b.dataset.p === id && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "center" }); });
   window.scrollTo({ top: 0 });
 }
 $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.p); });
@@ -542,7 +616,7 @@ $("#yr").addEventListener("change", (e) => { st.year = e.target.value; save(); }
 $("#resetBtn").addEventListener("click", () => { $("#resetAsk").hidden = false; });
 $("#resetNo").addEventListener("click", () => { $("#resetAsk").hidden = true; });
 $("#resetYes").addEventListener("click", () => {
-  st = { name:"", year:"", stamps:[false,false,false], quiz:[], b3seen:[], b3best:null, pledge:[], lang:"en" }; save();
+  st = { name:"", year:"", stamps:[false,false,false], quiz:[], b3seen:[], b3best:null, pledge:[], lang:"en", cu:{} }; save();
   $("#nm").value = ""; $("#yr").value = ""; $("#resetAsk").hidden = true; renderAll();
 });
 
@@ -553,7 +627,7 @@ function renderVisas(fresh) {
     return `<div class="visa" style="--c:${b.c}">
       <div><div class="tag">BOOTH ${b.n} · ${b.date}</div><h3>${b.title}</h3><p>${b.body}</p></div>
       <div class="slot ${got ? "stamped" : ""} ${fresh === i ? "thump" : ""}">${got ? stampSVG(b) : "STAMP<br>HERE"}</div>
-      ${i === 2 ? `<div class="claim"><button class="btn ghost" type="button" data-go="p-green">Open the Green Campus page</button></div>` : ""}
+      ${i === 2 ? `<div class="claim"><button class="btn ghost" type="button" data-go="p-green">Open the Green Campus page</button></div>` : got ? "" : `<div class="claim"><button class="btn ghost" type="button" data-go="p-b${i + 1}">Missed it? Catch up here</button></div>`}
       ${got ? "" : `<form class="claim" data-i="${i}"><input aria-label="Code word for booth ${b.n}" placeholder="Code word" autocomplete="off" autocapitalize="characters"><button class="btn" type="submit">Stamp</button></form><p class="msg" id="m${i}"></p>`}
     </div>`;
   }).join("");
@@ -624,13 +698,13 @@ if (!Array.isArray(st.pledge)) st.pledge = [];
 if (st.lang !== "ar") st.lang = "en";
 let qaTopic = "all";
 function greenProgress() {
-  const parts = [st.b3seen.length / QA.length, st.b3best === null ? 0 : 1, st.pledge.length ? 1 : 0];
-  const pct = Math.round((parts[0] + parts[1] + parts[2]) / 3 * 100);
+  const pct = ((st.b3best !== null && st.b3best >= 6) ? 50 : 0) + (st.pledge.length ? 50 : 0);
+  $("#qacount").textContent = st.b3seen.length + " of " + QA.length + " questions opened";
   $("#gfill").style.width = pct + "%";
   const r1 = st.b3best !== null && st.b3best >= 6, r2 = st.pledge.length > 0;
   $("#greq").innerHTML = `<li class="${r1 ? "ok" : ""}"><i>${r1 ? "✓" : ""}</i>Quick-fire round: 6 or more out of 9</li><li class="${r2 ? "ok" : ""}"><i>${r2 ? "✓" : ""}</i>Make your green pledge</li>`
     + (st.stamps[2] ? `<li class="gwin">Booth 3 stamp earned! <button class="btn" data-go="p-visas">See my visas</button></li>` : "");
-  $("#gnum").textContent = `${st.b3seen.length} of ${QA.length} questions opened · quick-fire ${st.b3best === null ? "not played" : "best " + st.b3best + "/" + FIRE.length} · pledge ${st.pledge.length ? "made" : "not made"}`;
+  $("#gnum").textContent = `Quick-fire ${st.b3best === null ? "not played" : "best " + st.b3best + "/" + FIRE.length} · pledge ${st.pledge.length ? "made" : "not made"}`;
 }
 function ansHTML(x) {
   const v = x[st.lang], rtl = st.lang === "ar" ? ' dir="rtl" lang="ar"' : "";
@@ -704,6 +778,68 @@ function checkB3() {
   if (!st.stamps[2] && st.b3best !== null && st.b3best >= 6 && st.pledge.length > 0) { claim(2); return true; }
   return false;
 }
+
+// ---- catch-up booths ----
+if (!st.cu || typeof st.cu !== "object") st.cu = {};
+const cuPlay = {};
+function cuHTML(b) {
+  const got = st.stamps[b.i], best = st.cu[b.i];
+  const play = cuPlay[b.i];
+  let quiz;
+  if (!play) {
+    quiz = `<div class="center"><div class="label">${best === undefined ? "Solve it" : "Your best"}</div>
+      ${best === undefined ? `<p>6 questions. Get 5 right to ${got ? "practise" : "earn the stamp"}.</p>` : `<div class="big">${best} / 6</div>`}
+      <button class="btn" data-cu="${b.i}" data-act="start">${best === undefined ? "Start the questions" : "Try again"}</button></div>`;
+  } else if (play.i >= b.qs.length) {
+    const pass = play.right >= 5;
+    quiz = `<div class="center"><div class="label">Your score</div><div class="big">${play.right} / 6</div>
+      <p>${pass ? (play.won ? "You earned the Booth " + (b.i + 1) + " stamp!" : got ? "Passed. You already have this stamp." : "Passed!") : "You need 5 right. Read the cards above and try again."}</p>
+      <button class="btn ${pass ? "ghost" : ""}" data-cu="${b.i}" data-act="start">Try again</button>
+      ${play.won ? ` <button class="btn" data-go="p-visas">See my visas</button>` : ""}</div>`;
+  } else {
+    const q = b.qs[play.i], order = play.order[play.i];
+    quiz = `<div class="row"><span>Question ${play.i + 1} of 6</span><span>${play.right} right</span></div>
+      <div class="q">${esc(q.q)}</div>
+      <div class="opts">${order.map(([t], k) => `<button data-cu="${b.i}" data-k="${k}">${esc(t)}</button>`).join("")}</div>
+      <div id="cuw${b.i}"></div>`;
+  }
+  return `<section class="cub" style="--c:${b.c}" id="cub${b.i}"><div class="tag">${b.date}</div><h3>${b.title}</h3>
+    ${got ? `<span class="got">✓ Booth ${b.i + 1} stamp collected</span>` : ""}
+    <div class="label">Learn it in a minute</div>
+    <div class="learn">${b.learn.map(([t, d]) => `<div><b>${esc(t)}</b>${esc(d)}</div>`).join("")}</div>
+    <div class="cq">${quiz}</div></section>`;
+}
+function renderCatch(only) {
+  CATCH.forEach((b) => { if (only === undefined || only === b.i) $("#cubs" + b.i).innerHTML = cuHTML(b); });
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-cu]"); if (!btn) return;
+  const i = +btn.dataset.cu, b = CATCH[i];
+  if (btn.dataset.act === "next") return;
+  if (btn.dataset.act === "start") {
+    cuPlay[i] = { i: 0, right: 0, locked: false, won: false, order: b.qs.map((q) => shuffle(q.o.map((t, k) => [t, k === 0]))) };
+    renderCatch(i); return;
+  }
+  const play = cuPlay[i]; if (!play || play.locked || btn.dataset.k === undefined) return;
+  play.locked = true;
+  const order = play.order[play.i], ok = order[+btn.dataset.k][1];
+  if (ok) play.right++;
+  const box = $("#cub" + i);
+  box.querySelectorAll(".opts button").forEach((x, k) => { if (order[k][1]) x.classList.add("right"); else if (x === btn) x.classList.add("wrong"); x.disabled = true; });
+  $("#cuw" + i).innerHTML = `<p class="why"><b>${ok ? "Correct!" : "Not quite."}</b> ${esc(b.qs[play.i].why)}</p>
+    <button class="btn" data-cu="${i}" data-act="next">${play.i + 1 < b.qs.length ? "Next" : "See my score"}</button>`;
+});
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest('button[data-act="next"]'); if (!btn) return;
+  const i = +btn.dataset.cu, play = cuPlay[i]; if (!play) return;
+  play.locked = false; play.i++;
+  if (play.i >= CATCH[i].qs.length) {
+    if (st.cu[i] === undefined || play.right > st.cu[i]) { st.cu[i] = play.right; save(); }
+    if (play.right >= 5 && !st.stamps[i]) { play.won = true; claim(i); }
+    else if (play.right === 6) celebrate(false, "Perfect: 6 out of 6!");
+  }
+  renderCatch(i);
+});
 // pledge
 function renderPledge() {
   const full = st.pledge.length >= 3;
@@ -721,7 +857,7 @@ $("#plg").addEventListener("click", (e) => {
   if (i >= 0) st.pledge.splice(i, 1); else if (st.pledge.length < 3) st.pledge.push(k);
   save(); renderPledge(); checkB3();
 });
-function renderAll(fresh) { avatar(); mrz(); renderVisas(fresh); renderDone(); renderQA(); fireRender(); renderPledge(); }
+function renderAll(fresh) { avatar(); mrz(); renderVisas(fresh); renderDone(); renderQA(); fireRender(); renderPledge(); renderCatch(); }
 renderAll();
 checkB3();
 fromHash();
