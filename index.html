@@ -138,7 +138,8 @@ a.btn{text-decoration:none}
 .reel .links{display:flex;gap:6px;flex:none}
 .reel .links a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;background:#fff;color:#8a3a12;font-weight:700;font-size:13px;text-decoration:none}
 #cover .reel{width:min(100%,380px);margin-top:16px}
-@media(max-width:380px){.reel{flex-wrap:wrap}.reel .links{width:100%}.reel .links a{flex:1;justify-content:center}}
+@media(max-width:560px){.reel .txt span{display:none}.reel .txt b{font-size:14px}.reel{padding:10px 12px}.reel .play{width:36px;height:36px}}
+@media(max-width:400px){.reel{flex-wrap:wrap}.reel .links{width:100%}.reel .links a{flex:1;justify-content:center}}
 
 /* booth 3: green campus */
 .gtop{background:linear-gradient(140deg,#2f7d3a,#3a9a48);color:#fff;border-radius:14px;padding:16px;margin-bottom:16px}
@@ -220,8 +221,8 @@ button:active:not(:disabled),.btn:active,.reel .links a:active{transform:scale(.
 .top .bar b{cursor:pointer;user-select:none}
 /* celebration */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);z-index:51;background:var(--gold);color:var(--cover);font-weight:700;border-radius:999px;padding:12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100% - 32px);text-align:center}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-220%);visibility:hidden;z-index:51;background:var(--gold);color:var(--cover);font-weight:700;border-radius:999px;padding:12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
 @media(max-width:400px){.visa{grid-template-columns:minmax(0,1fr) 88px;padding:14px}.slot{width:88px;height:88px}.slot svg{width:94px;height:94px}.visa h3{font-size:21px}.page{padding:20px 14px 24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -299,7 +300,7 @@ button:active:not(:disabled),.btn:active,.reel .links a:active{transform:scale(.
   <article class="page" id="p-green">
    <span class="pno">PAGE 03</span>
    <h2>Green Campus</h2>
-   <p class="lead">Booth 3 · Monday 28 December. Ask, play, pledge.</p>
+   <p class="lead">Booth 3 · Monday 28 December. Play, pledge, then ask anything.</p>
    <div class="gtop">
     <h3>Your Booth 3 trip</h3>
     <p>Earn your Booth 3 stamp right here: score 6 or more in the quick-fire round and make your green pledge.</p>
@@ -307,12 +308,6 @@ button:active:not(:disabled),.btn:active,.reel .links a:active{transform:scale(.
     <div class="gbar"><i id="gfill" style="width:0"></i></div>
     <div class="gnum" id="gnum"></div>
    </div>
-
-   <div class="sec">Ask me anything</div>
-   <p class="small" style="margin:0">The questions students ask most about quality and Green Campus. Tap one to see the answer.</p>
-   <div class="seg" role="group" aria-label="Answer language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="ar" aria-pressed="false">بالمصري</button></div>
-   <div class="chips" id="qachips"></div>
-   <div id="qalist"></div>
 
    <div class="sec">Quick-fire round</div>
    <p class="small" style="margin:0 0 12px">9 questions, 60 seconds. How many can you get?</p>
@@ -322,6 +317,12 @@ button:active:not(:disabled),.btn:active,.reel .links a:active{transform:scale(.
    <p class="small" style="margin:0 0 12px">Pick up to 3 things you'll actually do. Show your card at the pledge wall.</p>
    <div class="plg" id="plg"></div>
    <div id="pcard"></div>
+
+   <div class="sec">Ask me anything</div>
+   <p class="small" style="margin:0">The questions students ask most about quality and Green Campus. Tap one to see the answer.</p>
+   <div class="seg" role="group" aria-label="Answer language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="ar" aria-pressed="false">بالمصري</button></div>
+   <div class="chips" id="qachips"></div>
+   <div id="qalist"></div>
   </article>
 
   <article class="page" id="p-guide">
