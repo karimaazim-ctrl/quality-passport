@@ -551,7 +551,7 @@ function openPassport(page) {
 }
 $("#openBtn").addEventListener("click", () => {
   const bk = $("#book"); bk.classList.add("opening");
-  setTimeout(() => openPassport(st.name ? "p-visas" : "p-holder"), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450);
+  setTimeout(() => openPassport("p-holder"), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450);
 });
 
 
